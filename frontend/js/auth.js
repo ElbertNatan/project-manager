@@ -1,0 +1,11 @@
+$("#login").click(function(){
+    $("#erro").hide();
+    $.ajax({
+        url:"http://localhost:3000/login",
+        method:"POST",
+        contentType:"application/json",
+        data:JSON.stringify({email:$("#email").val(),senha:$("#senha").val()}),
+        success:()=>window.location="dashboard.html",
+        error:()=>$("#erro").show()
+    });
+});

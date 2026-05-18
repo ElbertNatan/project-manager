@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Login</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+body {background: linear-gradient(135deg,#4e73df,#224abe);height:100vh;}
+.card{border-radius:15px;}
+</style>
+</head>
+<body class="d-flex justify-content-center align-items-center">
+<div class="card shadow p-4" style="width:350px;">
+<h4 class="text-center mb-3">🚀 Project Manager</h4>
+<input id="email" class="form-control mb-2" placeholder="Email">
+<input id="senha" type="password" class="form-control mb-3" placeholder="Senha">
+<button id="login" class="btn btn-primary w-100">Entrar</button>
+<div id="erro" class="text-danger mt-2 text-center" style="display:none;">Erro</div>
+</div>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="js/auth.js"></script>
+</body>
+</html>
