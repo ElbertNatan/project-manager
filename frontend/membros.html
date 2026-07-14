@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Membros — TeamTrack</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<nav class="navbar">
+    <div class="navbar-brand"><div class="dot">💼</div> TeamTrack</div>
+    <div class="navbar-nav">
+        <a href="projetos.html" class="nav-link">Projetos</a>
+        <span class="nav-context" id="nav-context" style="display:none;">
+            <span class="sep">›</span>
+            <span class="proj-name">—</span>
+            <span class="sep">›</span>
+        </span>
+        <a class="nav-link" data-tab-link="backlog.html">Backlog</a>
+        <a class="nav-link" data-tab-link="sprints.html">Sprints</a>
+        <a class="nav-link" data-tab-link="sprint-board.html">Sprint Board</a>
+        <a class="nav-link" data-tab-link="kanban.html">Kanban</a>
+        <a class="nav-link" data-tab-link="agenda.html">Agenda</a>
+        <a class="nav-link active" data-tab-link="membros.html">Membros</a>
+        <a class="nav-link" data-tab-link="dashboard.html">Dashboard</a>
+        <a class="nav-link" data-tab-link="poker.html">Planning Poker</a>
+    </div>
+    <div class="navbar-spacer"></div>
+    <div class="navbar-user">
+        <div class="avatar" id="avatar">?</div>
+        <span id="nome-usuario">—</span>
+        <button id="logout" class="btn btn-ghost btn-sm">Sair</button>
+    </div>
+</nav>
+
+<main class="page">
+    <header class="page-header">
+        <div>
+            <h1 class="page-title">Membros do projeto</h1>
+            <p class="page-sub">Gerencie quem participa do projeto e seus papéis.</p>
+        </div>
+    </header>
+
+    <section class="grid-2">
+        <div class="glass panel">
+            <div class="panel-header">
+                <h2 class="panel-title">Equipe</h2>
+                <span class="muted" id="contagem-membros">—</span>
+            </div>
+            <div id="lista-membros"><div class="empty-state">Carregando...</div></div>
+        </div>
+
+        <div class="glass panel" id="painel-adicionar">
+            <div class="panel-header"><h2 class="panel-title">Adicionar membro</h2></div>
+            <p class="muted" style="margin-top:0; margin-bottom:14px;">Busque por nome, usuário ou email.</p>
+            <div class="field search-dropdown">
+                <input id="busca" class="input" placeholder="Buscar usuário..." autocomplete="off">
+                <div id="resultados" class="search-results"></div>
+            </div>
+            <div class="muted" style="font-size:12px;margin-top:8px;">
+                Papéis disponíveis:
+                <span class="role-badge po" id="badge-po">PO</span>
+                <span class="role-badge sm" id="badge-sm">SM</span>
+                <span class="role-badge dev">DEV</span>
+            </div>
+            <div id="aviso-permissao" class="muted" style="display:none;margin-top:14px;font-size:13px;">
+                Apenas Product Owner ou Scrum Master podem adicionar membros.
+            </div>
+        </div>
+    </section>
+</main>
+
+<div id="toast-host" class="toast-host"></div>
+
+<script src="js/app.js"></script>
+<script src="js/membros.js"></script>
+</body>
+</html>

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sprint Board — TeamTrack</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<nav class="navbar">
+    <div class="navbar-brand"><div class="dot">💼</div> TeamTrack</div>
+    <div class="navbar-nav">
+        <a href="projetos.html" class="nav-link">Projetos</a>
+        <span class="nav-context" id="nav-context" style="display:none;">
+            <span class="sep">›</span>
+            <span class="proj-name">—</span>
+            <span class="sep">›</span>
+        </span>
+        <a class="nav-link" data-tab-link="backlog.html">Backlog</a>
+        <a class="nav-link" data-tab-link="sprints.html">Sprints</a>
+        <a class="nav-link active" data-tab-link="sprint-board.html">Sprint Board</a>
+        <a class="nav-link" data-tab-link="kanban.html">Kanban</a>
+        <a class="nav-link" data-tab-link="agenda.html">Agenda</a>
+        <a class="nav-link" data-tab-link="membros.html">Membros</a>
+        <a class="nav-link" data-tab-link="dashboard.html">Dashboard</a>
+        <a class="nav-link" data-tab-link="poker.html">Planning Poker</a>
+    </div>
+    <div class="navbar-spacer"></div>
+    <div class="navbar-user">
+        <div class="avatar" id="avatar">?</div>
+        <span id="nome-usuario">—</span>
+        <button id="logout" class="btn btn-ghost btn-sm">Sair</button>
+    </div>
+</nav>
+
+<main class="page">
+    <header class="page-header">
+        <div>
+            <h1 class="page-title">Sprint Board</h1>
+            <p class="page-sub">Quadro da sprint ativa do projeto.</p>
+        </div>
+        <button id="btn-nova" class="btn btn-primary" style="display:none;">＋ Nova task</button>
+    </header>
+
+    <!-- Sem sprint ativa -->
+    <div id="sem-sprint" class="sem-sprint-aviso glass" style="display:none;">
+        <p>Nenhuma sprint ativa no momento.</p>
+        <a data-tab-link="sprints.html" href="#">Ir para Sprints →</a>
+    </div>
+
+    <!-- Conteúdo do board -->
+    <div id="board-content" style="display:none;">
+        <!-- Header da sprint -->
+        <div class="sprint-board-header glass">
+            <div class="sprint-board-info">
+                <span class="sprint-status sprint-status-ativa">Ativa</span>
+                <h2 class="sprint-board-nome" id="sprint-nome">—</h2>
+                <span class="sprint-board-datas" id="sprint-datas"></span>
+                <p class="sprint-board-objetivo" id="sprint-objetivo"></p>
+            </div>
+            <div class="sprint-board-progress">
+                <div class="sprint-progress-track">
+                    <div class="sprint-progress-fill" id="progress-fill" style="width:0%"></div>
+                </div>
+                <div class="sprint-progress-text" id="progress-text">0 / 0 SP concluídos</div>
+            </div>
+        </div>
+
+        <!-- Kanban 3 colunas -->
+        <section class="kanban-3">
+            <div class="glass column">
+                <div class="column-header">
+                    <div class="column-title"><span class="column-dot todo"></span> A fazer</div>
+                    <span class="column-count" id="count-todo">0</span>
+                </div>
+                <div class="dropzone" id="todo" data-status="todo"></div>
+            </div>
+            <div class="glass column">
+                <div class="column-header">
+                    <div class="column-title"><span class="column-dot doing"></span> Em andamento</div>
+                    <span class="column-count" id="count-doing">0</span>
+                </div>
+                <div class="dropzone" id="doing" data-status="doing"></div>
+            </div>
+            <div class="glass column">
+                <div class="column-header">
+                    <div class="column-title"><span class="column-dot done"></span> Concluídas</div>
+                    <span class="column-count" id="count-done">0</span>
+                </div>
+                <div class="dropzone" id="done" data-status="done"></div>
+            </div>
+        </section>
+    </div>
+</main>
+
+<!-- Modal nova/editar task -->
+<div id="modal" class="modal-backdrop" aria-hidden="true">
+    <div class="glass modal-card">
+        <div class="modal-header">
+            <h3 class="modal-title" id="modal-titulo">Nova task</h3>
+            <button type="button" class="modal-close" data-close>×</button>
+        </div>
+        <form id="form-task">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+                <div class="field">
+                    <label for="tipo">Tipo</label>
+                    <select id="tipo" class="input">
+                        <option value="historia">História de Usuário</option>
+                        <option value="bug">Bug</option>
+                        <option value="tarefa">Tarefa</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label for="prioridade">Prioridade</label>
+                    <select id="prioridade" class="input">
+                        <option value="">Sem prioridade</option>
+                        <option value="critica">Crítica</option>
+                        <option value="alta">Alta</option>
+                        <option value="media">Média</option>
+                        <option value="baixa">Baixa</option>
+                    </select>
+                </div>
+            </div>
+            <div class="field">
+                <label for="titulo">Título</label>
+                <input id="titulo" class="input" placeholder="Ex: Implementar tela de login" required autofocus>
+            </div>
+            <div class="field">
+                <label for="descricao">Descrição <span class="muted">(opcional)</span></label>
+                <textarea id="descricao" class="input" placeholder="Detalhes da task"></textarea>
+            </div>
+            <div class="field">
+                <label for="criterio">Critérios de aceitação <span class="muted">(opcional)</span></label>
+                <textarea id="criterio" class="input" placeholder="Ex: Dado que... Quando... Então..." style="font-family:monospace;font-size:12px;"></textarea>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+                <div class="field">
+                    <label for="responsavel">Responsável <span class="muted">(opcional)</span></label>
+                    <select id="responsavel" class="input">
+                        <option value="">Sem responsável</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label for="story-points">Story Points <span class="muted">(opcional)</span></label>
+                    <input id="story-points" class="input" type="number" min="0" max="999" step="1" placeholder="Ex: 3">
+                </div>
+            </div>
+            <div class="field">
+                <label for="prazo">Prazo <span class="muted">(opcional)</span></label>
+                <input id="prazo" class="input" type="date">
+            </div>
+            <div class="modal-actions">
+                <button type="button" class="btn btn-ghost" data-close>Cancelar</button>
+                <button type="submit" class="btn btn-primary" id="modal-submit">Criar task</button>
+            </div>
+        </form>
+    </div>
+    <aside class="glass modal-card modal-card-comentarios" id="comentarios-section" style="display:none;">
+        <div class="modal-header">
+            <h3 class="modal-title">Comentários</h3>
+        </div>
+        <div id="comentarios-lista" class="comentarios-lista">
+            <div class="empty-state-sm">—</div>
+        </div>
+        <div class="comentario-novo">
+            <textarea id="comentario-texto" class="input" placeholder="Escreva um comentário..." rows="2"></textarea>
+            <button type="button" id="btn-comentar" class="btn btn-primary btn-sm">Enviar</button>
+        </div>
+    </aside>
+</div>
+
+<div id="toast-host" class="toast-host"></div>
+<script src="js/app.js"></script>
+<script src="js/sprint-board.js"></script>
+</body>
+</html>

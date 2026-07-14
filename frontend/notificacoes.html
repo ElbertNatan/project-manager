@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notificações — TeamTrack</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<nav class="navbar">
+    <div class="navbar-brand"><div class="dot">💼</div> TeamTrack</div>
+    <div class="navbar-nav">
+        <a href="projetos.html" class="nav-link">Projetos</a>
+    </div>
+    <div class="navbar-spacer"></div>
+    <div class="navbar-user">
+        <div class="avatar" id="avatar">?</div>
+        <span id="nome-usuario">—</span>
+        <button id="logout" class="btn btn-ghost btn-sm">Sair</button>
+    </div>
+</nav>
+
+<main class="page">
+    <header class="page-header">
+        <div>
+            <h1 class="page-title">Notificações</h1>
+            <p class="page-sub">Tudo o que aconteceu nos seus projetos.</p>
+        </div>
+        <button id="btn-marcar-todas" class="btn btn-ghost">Marcar todas como lidas</button>
+    </header>
+
+    <section class="glass notif-page-card">
+        <div id="notif-lista" class="notif-lista">
+            <div class="empty-state">Carregando…</div>
+        </div>
+        <div id="notif-load-more-wrap" class="notif-load-more-wrap" style="display:none;">
+            <button id="btn-carregar-mais" class="btn btn-ghost">Carregar mais 20</button>
+        </div>
+    </section>
+</main>
+
+<div id="toast-host" class="toast-host"></div>
+<script src="js/app.js"></script>
+<script src="js/notificacoes.js"></script>
+</body>
+</html>

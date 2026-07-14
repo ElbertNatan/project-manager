@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sprints — TeamTrack</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<nav class="navbar">
+    <div class="navbar-brand"><div class="dot">💼</div> TeamTrack</div>
+    <div class="navbar-nav">
+        <a href="projetos.html" class="nav-link">Projetos</a>
+        <span class="nav-context" id="nav-context" style="display:none;">
+            <span class="sep">›</span>
+            <span class="proj-name">—</span>
+            <span class="sep">›</span>
+        </span>
+        <a class="nav-link" data-tab-link="backlog.html">Backlog</a>
+        <a class="nav-link active" data-tab-link="sprints.html">Sprints</a>
+        <a class="nav-link" data-tab-link="sprint-board.html">Sprint Board</a>
+        <a class="nav-link" data-tab-link="kanban.html">Kanban</a>
+        <a class="nav-link" data-tab-link="agenda.html">Agenda</a>
+        <a class="nav-link" data-tab-link="membros.html">Membros</a>
+        <a class="nav-link" data-tab-link="dashboard.html">Dashboard</a>
+        <a class="nav-link" data-tab-link="poker.html">Planning Poker</a>
+    </div>
+    <div class="navbar-spacer"></div>
+    <div class="navbar-user">
+        <div class="avatar" id="avatar">?</div>
+        <span id="nome-usuario">—</span>
+        <button id="logout" class="btn btn-ghost btn-sm">Sair</button>
+    </div>
+</nav>
+
+<main class="page">
+    <header class="page-header">
+        <div>
+            <h1 class="page-title">Sprints</h1>
+            <p class="page-sub">Gerencie os ciclos de desenvolvimento do projeto.</p>
+        </div>
+        <button id="btn-nova" class="btn btn-primary">＋ Nova sprint</button>
+    </header>
+
+    <div id="lista-sprints">
+        <div class="empty-state">Carregando...</div>
+    </div>
+</main>
+
+<!-- Modal sprint -->
+<div id="modal" class="modal-backdrop" aria-hidden="true">
+    <div class="glass modal-card">
+        <div class="modal-header">
+            <h3 class="modal-title" id="modal-titulo">Nova sprint</h3>
+            <button type="button" class="modal-close" data-close>×</button>
+        </div>
+        <form id="form-sprint">
+            <div class="field">
+                <label for="nome">Nome</label>
+                <input id="nome" class="input" placeholder="Ex: Sprint 1" required autofocus>
+            </div>
+            <div class="field">
+                <label for="objetivo">Objetivo <span class="muted">(opcional)</span></label>
+                <textarea id="objetivo" class="input" placeholder="O que essa sprint deve entregar?"></textarea>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+                <div class="field">
+                    <label for="dataInicio">Data de início</label>
+                    <input id="dataInicio" class="input" type="date">
+                </div>
+                <div class="field">
+                    <label for="dataFim">Data de fim</label>
+                    <input id="dataFim" class="input" type="date">
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button type="button" class="btn btn-ghost" data-close>Cancelar</button>
+                <button type="submit" class="btn btn-primary" id="modal-submit">Criar sprint</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div id="toast-host" class="toast-host"></div>
+<script src="js/app.js"></script>
+<script src="js/sprints.js"></script>
+</body>
+</html>

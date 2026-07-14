@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agenda — TeamTrack</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<nav class="navbar">
+    <div class="navbar-brand"><div class="dot">💼</div> TeamTrack</div>
+    <div class="navbar-nav">
+        <a href="projetos.html" class="nav-link">Projetos</a>
+        <span class="nav-context" id="nav-context" style="display:none;">
+            <span class="sep">›</span>
+            <span class="proj-name">—</span>
+            <span class="sep">›</span>
+        </span>
+        <a class="nav-link" data-tab-link="backlog.html">Backlog</a>
+        <a class="nav-link" data-tab-link="sprints.html">Sprints</a>
+        <a class="nav-link" data-tab-link="sprint-board.html">Sprint Board</a>
+        <a class="nav-link" data-tab-link="kanban.html">Kanban</a>
+        <a class="nav-link active" data-tab-link="agenda.html">Agenda</a>
+        <a class="nav-link" data-tab-link="membros.html">Membros</a>
+        <a class="nav-link" data-tab-link="dashboard.html">Dashboard</a>
+        <a class="nav-link" data-tab-link="poker.html">Planning Poker</a>
+    </div>
+    <div class="navbar-spacer"></div>
+    <div class="navbar-user">
+        <div class="avatar" id="avatar">?</div>
+        <span id="nome-usuario">—</span>
+        <button id="logout" class="btn btn-ghost btn-sm">Sair</button>
+    </div>
+</nav>
+
+<main class="page">
+    <header class="page-header">
+        <div>
+            <h1 class="page-title">Agenda</h1>
+            <p class="page-sub">Reuniões, cerimônias e marcos do projeto.</p>
+        </div>
+        <button id="btn-novo" class="btn btn-primary">＋ Novo evento</button>
+    </header>
+
+    <div class="agenda-layout">
+        <!-- Calendário mensal -->
+        <section class="glass calendar-card">
+            <div class="calendar-toolbar">
+                <div class="calendar-nav">
+                    <button id="btn-mes-ant" class="btn btn-ghost btn-sm" title="Mês anterior">◀</button>
+                    <h2 id="calendar-titulo" class="calendar-titulo">—</h2>
+                    <button id="btn-mes-prox" class="btn btn-ghost btn-sm" title="Próximo mês">▶</button>
+                </div>
+                <button id="btn-hoje" class="btn btn-ghost btn-sm">Hoje</button>
+            </div>
+
+            <div class="calendar-legend">
+                <span class="ev-chip ev-daily">Daily</span>
+                <span class="ev-chip ev-planning">Planning</span>
+                <span class="ev-chip ev-review">Review</span>
+                <span class="ev-chip ev-retro">Retro</span>
+                <span class="ev-chip ev-outro">Outro</span>
+            </div>
+
+            <div class="calendar-weekdays">
+                <div>Seg</div><div>Ter</div><div>Qua</div><div>Qui</div><div>Sex</div><div>Sáb</div><div>Dom</div>
+            </div>
+            <div id="calendar-grid" class="calendar-grid"></div>
+        </section>
+
+        <!-- Lista de próximos -->
+        <aside class="glass proximos-card">
+            <h3 class="proximos-titulo">Próximos eventos</h3>
+            <div id="proximos-lista" class="proximos-lista">
+                <div class="empty-state-sm">Carregando...</div>
+            </div>
+        </aside>
+    </div>
+</main>
+
+<!-- Modal do dia (eventos do dia clicado) -->
+<div id="modal-dia" class="modal-backdrop" aria-hidden="true">
+    <div class="glass modal-card">
+        <div class="modal-header">
+            <h3 class="modal-title" id="modal-dia-titulo">Eventos do dia</h3>
+            <button type="button" class="modal-close" data-close-dia>×</button>
+        </div>
+        <div id="modal-dia-lista" class="modal-dia-lista"></div>
+        <div class="modal-actions">
+            <button type="button" class="btn btn-ghost" data-close-dia>Fechar</button>
+            <button type="button" class="btn btn-primary" id="btn-novo-neste-dia">＋ Novo neste dia</button>
+        </div>
+    </div>
+</div>
+
+<!-- Modal criação/edição de evento -->
+<div id="modal" class="modal-backdrop" aria-hidden="true">
+    <div class="glass modal-card modal-card-lg">
+        <div class="modal-header">
+            <h3 class="modal-title" id="modal-titulo">Novo evento</h3>
+            <button type="button" class="modal-close" data-close>×</button>
+        </div>
+        <form id="form-evento">
+            <div class="field">
+                <label for="titulo">Título</label>
+                <input id="titulo" class="input" placeholder="Ex: Daily de segunda" required autofocus>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+                <div class="field">
+                    <label for="tipo">Tipo</label>
+                    <select id="tipo" class="input">
+                        <option value="daily">Daily</option>
+                        <option value="planning">Planning</option>
+                        <option value="review">Review</option>
+                        <option value="retro">Retrospectiva</option>
+                        <option value="outro" selected>Outro</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label for="local">Local / link <span class="muted">(opcional)</span></label>
+                    <input id="local" class="input" placeholder="Sala 2 ou https://meet...">
+                </div>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+                <div class="field">
+                    <label for="dataInicio">Início</label>
+                    <input id="dataInicio" class="input" type="datetime-local" required>
+                </div>
+                <div class="field">
+                    <label for="dataFim">Fim <span class="muted">(opcional)</span></label>
+                    <input id="dataFim" class="input" type="datetime-local">
+                </div>
+            </div>
+
+            <div class="field">
+                <label for="descricao">Descrição <span class="muted">(opcional)</span></label>
+                <textarea id="descricao" class="input" placeholder="Pauta, contexto, etc."></textarea>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+                <div class="field">
+                    <label for="sprintId">Sprint <span class="muted">(opcional)</span></label>
+                    <select id="sprintId" class="input">
+                        <option value="">— nenhuma —</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label for="taskId">Task <span class="muted">(opcional)</span></label>
+                    <select id="taskId" class="input">
+                        <option value="">— nenhuma —</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="field">
+                <label>Participantes <span class="muted">(opcional)</span></label>
+                <div id="participantes-lista" class="participantes-lista">
+                    <div class="empty-state-sm">Carregando membros...</div>
+                </div>
+            </div>
+
+            <div class="modal-actions">
+                <button type="button" id="btn-excluir" class="btn btn-ghost btn-danger" style="display:none;">Excluir</button>
+                <button type="button" class="btn btn-ghost" data-close>Cancelar</button>
+                <button type="submit" class="btn btn-primary" id="modal-submit">Criar evento</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div id="toast-host" class="toast-host"></div>
+<script src="js/app.js"></script>
+<script src="js/agenda.js"></script>
+</body>
+</html>

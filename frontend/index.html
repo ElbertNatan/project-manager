@@ -2,22 +2,54 @@
 <html lang="pt-br">
 <head>
 <meta charset="UTF-8">
-<title>Login</title>
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-<style>
-body {background: linear-gradient(135deg,#4e73df,#224abe);height:100vh;}
-.card{border-radius:15px;}
-</style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entrar — TeamTrack</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
 </head>
-<body class="d-flex justify-content-center align-items-center">
-<div class="card shadow p-4" style="width:350px;">
-<h4 class="text-center mb-3">🚀 Project Manager</h4>
-<input id="email" class="form-control mb-2" placeholder="Email">
-<input id="senha" type="password" class="form-control mb-3" placeholder="Senha">
-<button id="login" class="btn btn-primary w-100">Entrar</button>
-<div id="erro" class="text-danger mt-2 text-center" style="display:none;">Erro</div>
+<body>
+<div class="auth-wrapper">
+    <div class="auth-shapes" aria-hidden="true">
+        <div class="shape shape-square"></div>
+        <div class="shape shape-diamond"></div>
+        <div class="shape shape-circle"></div>
+        <div class="shape-cross"></div>
+    </div>
+
+    <div class="glass auth-card">
+        <div class="auth-brand">
+            <div class="auth-logo" aria-hidden="true">💼</div>
+            <h1 class="auth-title">TeamTrack</h1>
+            <p class="auth-sub">Domine suas tarefas. Esmague seus objetivos.</p>
+        </div>
+
+        <div id="alerta" class="alert alert-danger"></div>
+
+        <form id="form-login" autocomplete="on">
+            <div class="field">
+                <label for="login">Usuário ou email</label>
+                <input id="login" type="text" class="input" placeholder="ex: elbert ou seu@email.com" autocomplete="username" required autofocus>
+            </div>
+            <div class="field">
+                <label for="senha">
+                    Senha
+                    <a href="#" class="field-link">Esqueci minha senha</a>
+                </label>
+                <input id="senha" type="password" class="input" placeholder="••••••••" autocomplete="current-password" required>
+            </div>
+            <button id="btn-login" type="submit" class="btn btn-primary btn-block">Entrar →</button>
+        </form>
+
+        <div class="divider">ou</div>
+        <p class="text-center muted">Não tem uma conta? <a href="register.html">Cadastre-se.</a></p>
+    </div>
 </div>
-<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<div id="toast-host" class="toast-host"></div>
+
+<script src="js/app.js"></script>
 <script src="js/auth.js"></script>
 </body>
 </html>

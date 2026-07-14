@@ -1,7 +1,0 @@
-[
-  {
-    "id": 1,
-    "email": "admin@email.com",
-    "senha": "123"
-  }
-]
